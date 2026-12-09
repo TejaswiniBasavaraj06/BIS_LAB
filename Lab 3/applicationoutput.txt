@@ -1,0 +1,10 @@
+Enter number of customer locations (e.g., 15): 15
+Enter vehicle capacity in kg (e.g., 500): 500
+Enter number of ants (e.g., 20): 20
+Enter number of iterations (e.g., 60): 60
+
+Minimum Total Distance: 354.26 km
+Vehicles/Trips Required: 3
+  Route 1: [0, 12, 10, 2, 4, 15, 8, 5, 0]
+  Route 2: [0, 1, 13, 9, 14, 6, 3, 11, 0]
+  Route 3: [0, 7, 0]

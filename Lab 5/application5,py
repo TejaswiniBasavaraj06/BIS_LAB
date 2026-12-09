@@ -1,0 +1,65 @@
+import random
+
+def gwo_microgrid():
+    num_wolves = int(input("Enter number of grey wolves (e.g., 30): "))
+    iterations = int(input("Enter number of iterations (e.g., 120): "))
+    bat_cap = float(input("Enter battery capacity in kWh (e.g., 200): "))
+    diesel_max = float(input("Enter max diesel generator output in kW (e.g., 100): "))
+
+    load = [45, 42, 40, 38, 42, 55, 75, 95, 110, 115, 120, 125,
+            120, 115, 110, 105, 115, 130, 140, 135, 115, 90, 65, 50]
+    solar = [0, 0, 0, 0, 0, 5, 20, 45, 70, 85, 95, 100,
+             95, 80, 60, 35, 15, 2, 0, 0, 0, 0, 0, 0]
+    wind = [15, 18, 20, 22, 18, 15, 12, 10, 12, 15, 18, 20,
+            22, 20, 18, 15, 14, 16, 20, 22, 20, 18, 16, 15]
+    grid_price = [0.12]*7 + [0.22]*10 + [0.35]*5 + [0.15]*2
+
+    ramp_limit = 35.0
+    soc_min, soc_max = 0.20 * bat_cap, 0.90 * bat_cap
+
+    def evaluate(diesel_sched):
+        soc = 0.50 * bat_cap
+        total_cost, penalty = 0.0, 0.0
+        for h in range(24):
+            p_d = diesel_sched[h]
+            if h > 0 and abs(p_d - diesel_sched[h - 1]) > ramp_limit:
+                penalty += 200.0 * (abs(p_d - diesel_sched[h - 1]) - ramp_limit)
+
+            net = load[h] - (solar[h] + wind[h] + p_d)
+            grid_imp = 0.0
+            if net > 0:
+                avail = max(0.0, soc - soc_min)
+                discharge = min(net, avail)
+                soc -= discharge
+                grid_imp = net - discharge
+            else:
+                space = max(0.0, soc_max - soc)
+                charge = min(-net, space)
+                soc += charge
+
+            total_cost += (0.18 * p_d) + (grid_price[h] * grid_imp)
+        return total_cost + penalty
+
+    wolves = [[random.uniform(0, diesel_max) for _ in range(24)] for _ in range(num_wolves)]
+
+    for t in range(iterations):
+        wolves.sort(key=evaluate)
+        alpha, beta, delta = wolves[0], wolves[1], wolves[2]
+        a = 2 - t * (2 / iterations)
+
+        for i in range(num_wolves):
+            new_w = []
+            for h in range(24):
+                X1 = alpha[h] - (2*a*random.random() - a) * abs(2*random.random()*alpha[h] - wolves[i][h])
+                X2 = beta[h]  - (2*a*random.random() - a) * abs(2*random.random()*beta[h]  - wolves[i][h])
+                X3 = delta[h] - (2*a*random.random() - a) * abs(2*random.random()*delta[h] - wolves[i][h])
+                val = max(0.0, min(diesel_max, (X1 + X2 + X3) / 3.0))
+                new_w.append(val)
+            wolves[i] = new_w
+
+    best = min(wolves, key=evaluate)
+    print(f"\nMinimum Daily Operating Cost: ${evaluate(best):.2f}")
+    print(f"24-Hour Diesel Schedule (kW): {[round(x, 1) for x in best]}")
+
+if __name__ == "__main__":
+    gwo_microgrid()

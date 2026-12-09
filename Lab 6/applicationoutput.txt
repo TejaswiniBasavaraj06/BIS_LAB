@@ -1,0 +1,7 @@
+Enter number of sensor nodes (e.g., 30): 30
+Enter cellular grid rows (e.g., 4): 4
+Enter cellular grid cols (e.g., 4): 4
+Enter iterations (e.g., 60): 60
+
+Minimum Transmission Energy Metric: 14315.38
+Selected Cluster Heads (7 nodes): [7, 15, 22, 24, 26, 27, 29]

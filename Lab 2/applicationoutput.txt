@@ -1,0 +1,7 @@
+Enter dimensions (e.g., 10): 10
+Enter number of particles (e.g., 50): 50
+Enter max function evaluations (e.g., 5000): 5000
+
+Evaluations Used: 5000/5000
+Minimum Rastrigin Value: 19.906612
+Best Coordinates: [-1.9931, 1.9891, -0.0011, -0.9958, -0.9963, 0.9943, 0.001, -0.9984, 1.9868, 1.99]

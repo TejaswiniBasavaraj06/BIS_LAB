@@ -1,0 +1,7 @@
+Enter number of grey wolves (e.g., 30): 30
+Enter number of iterations (e.g., 120): 120
+Enter battery capacity in kWh (e.g., 200): 200
+Enter max diesel generator output in kW (e.g., 100): 100
+
+Minimum Daily Operating Cost: $177.17
+24-Hour Diesel Schedule (kW): [0.6, 0.2, 7.7, 1.5, 0.9, 6.3, 7.3, 22.1, 1.9, 1.5, 0.5, 23.8, 37.3, 48.3, 54.0, 73.7, 92.1, 87.5, 79.1, 98.3, 73.5, 40.5, 20.7, 14.8]

@@ -1,0 +1,7 @@
+Enter number of jobs (e.g., 12): 12
+Enter number of sequential machines (e.g., 4): 4
+Enter population size (e.g., 30): 30
+Enter generations (e.g., 100): 100
+
+Minimum Makespan (C_max): 224 time units
+Optimal Job Permutation: [7, 9, 4, 2, 6, 11, 3, 0, 1, 5, 8, 10]
